@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fluffy Pancakes</title>
+<title>Recipe Box</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -17,26 +17,38 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#141B17; --card:#1C2621; --ink:#EAF1EC; --muted:#9DB0A5; --line:#2D3B33;
-    --accent:#5DBB92; --accent-ink:#0F1A14; --butter:#F4D35E; --done:#6F8177; color-scheme:dark;
+    --accent:#5DBB92; --accent-ink:#0F1A14; --done:#6F8177; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#141B17; --card:#1C2621; --ink:#EAF1EC; --muted:#9DB0A5; --line:#2D3B33;
-  --accent:#5DBB92; --accent-ink:#0F1A14; --butter:#F4D35E; --done:#6F8177; color-scheme:dark;
+  --accent:#5DBB92; --accent-ink:#0F1A14; --done:#6F8177; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5}
 main{max-width:640px;margin:0 auto;padding:20px 16px 56px}
-.chips{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto}
-.chip{font:500 14px "DM Sans",sans-serif;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--muted)}
-.chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.hero{display:flex;gap:16px;align-items:center;margin-bottom:8px}
-.hero svg{flex:none;width:96px;height:96px}
-h1{font:800 clamp(30px,8vw,44px)/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 6px;letter-spacing:-.01em}
-.meta{color:var(--muted);font-size:15px;margin:0}
+a{color:inherit;text-decoration:none}
+h1{font:800 clamp(30px,8vw,42px)/1.05 "Bricolage Grotesque",sans-serif;margin:8px 0 6px;letter-spacing:-.01em}
 h2{font:600 22px "Bricolage Grotesque",sans-serif;margin:0}
-section{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px 8px;margin-top:20px}
+.meta{color:var(--muted);font-size:15px;margin:0 0 20px}
+.back{display:inline-block;color:var(--muted);font-weight:500;font-size:15px;padding:6px 0}
+.back:hover{color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;min-height:132px}
+.cat svg{width:30px;height:30px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
+.cat b{font:600 18px "Bricolage Grotesque",sans-serif}
+.cat span{font-size:14px;color:var(--muted)}
+.cat:hover,.rcard:hover{border-color:var(--accent)}
+.rcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.rcard div{flex:1}
+.rcard b{display:block;font:600 19px "Bricolage Grotesque",sans-serif}
+.rcard span{font-size:14px;color:var(--muted)}
+.rcard i{font-style:normal;font-size:26px;color:var(--accent)}
+.tabs{display:flex;gap:6px;background:var(--line);padding:4px;border-radius:999px;margin:16px 0 4px}
+.tabs a{flex:1;text-align:center;padding:9px;border-radius:999px;font-weight:700;font-size:15px;color:var(--muted)}
+.tabs a[aria-current="page"]{background:var(--card);color:var(--ink)}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px 8px;margin-top:16px}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
 .count{font-size:14px;color:var(--muted);white-space:nowrap}
 .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:8px}
@@ -52,114 +64,115 @@ input:checked + .box svg{opacity:1}
 input:focus-visible + .box{outline:3px solid var(--butter);outline-offset:2px}
 input:checked ~ .txt{color:var(--done);text-decoration:line-through;text-decoration-color:var(--butter);text-decoration-thickness:2px}
 .qty{font-weight:700}
-.reset{display:block;margin:22px auto 0;background:none;border:1.5px solid var(--line);color:var(--muted);font:500 14px "DM Sans",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer}
-.reset:hover{color:var(--ink);border-color:var(--ink)}
+.btn{display:block;width:100%;text-align:center;margin-top:20px;background:var(--accent);color:var(--accent-ink);font:700 16px "DM Sans",sans-serif;padding:14px;border-radius:14px;border:0;cursor:pointer}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--muted);font-weight:500;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.bar i,.box{transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <div class="chips" aria-label="Categories">
-    <span class="chip" aria-current="true">Breakfast</span>
-  </div>
-
-  <div class="hero">
-    <svg viewBox="0 0 96 96" aria-hidden="true">
-      <ellipse cx="48" cy="80" rx="38" ry="8" fill="var(--line)"/>
-      <path d="M14 66c0-6 15-10 34-10s34 4 34 10-15 10-34 10-34-4-34-10z" fill="#D9A25B"/>
-      <path d="M18 56c0-6 13-9 30-9s30 3 30 9-13 9-30 9-30-3-30-9z" fill="#E8B96F"/>
-      <path d="M22 46c0-5 11-8 26-8s26 3 26 8-11 8-26 8-26-3-26-8z" fill="#F0C987"/>
-      <rect x="38" y="24" width="20" height="13" rx="3" fill="var(--butter)"/>
-      <path d="M26 40c4 2 6 10 8 10s2-6 6-6 3 8 8 8 4-9 9-9 5 7 8 5" fill="none" stroke="#B5651D" stroke-width="3.5" stroke-linecap="round"/>
-    </svg>
-    <div>
-      <h1>Fluffy Pancakes</h1>
-      <p class="meta">Serves 4 · 10 min prep · 15 min cook</p>
-    </div>
-  </div>
-
-  <section aria-labelledby="ing-h">
-    <div class="head"><h2 id="ing-h">Ingredients</h2><span class="count" id="ing-count"></span></div>
-    <div class="bar"><i id="ing-bar"></i></div>
-    <ul id="ing-list"></ul>
-  </section>
-
-  <section aria-labelledby="step-h">
-    <div class="head"><h2 id="step-h">Steps</h2><span class="count" id="step-count"></span></div>
-    <div class="bar"><i id="step-bar"></i></div>
-    <ul id="step-list"></ul>
-  </section>
-
-  <button class="reset" id="reset" type="button">Clear all checkmarks</button>
-</main>
+<main id="app"></main>
 
 <script>
-const recipe = {
-  id: "fluffy-pancakes",
-  ingredients: [
-    ["1½ cups", "all-purpose flour"],
-    ["3½ tsp", "baking powder"],
-    ["1 tbsp", "sugar"],
-    ["¼ tsp", "salt"],
-    ["1¼ cups", "milk"],
-    ["1", "egg"],
-    ["3 tbsp", "melted butter"],
-    ["", "Maple syrup, to serve"]
-  ],
-  steps: [
-    "Whisk the flour, baking powder, sugar and salt together in a large bowl.",
-    "In a separate bowl, mix the milk, egg and melted butter.",
-    "Pour the wet mixture into the dry one and stir until just combined. A few lumps are fine.",
-    "Heat a lightly greased pan over medium heat. Pour in about ¼ cup of batter for each pancake.",
-    "Cook for 2 to 3 minutes, until bubbles form on top. Flip and cook another 1 to 2 minutes until golden.",
-    "Stack, add butter and maple syrup, and serve warm."
-  ]
+const ic = {
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
+  moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>'
 };
-
-const KEY = "recipe-checks:" + recipe.id;
-let state = { ing: [], step: [] };
-try {
-  const saved = localStorage.getItem(KEY);
-  if (saved) state = JSON.parse(saved);
-} catch (e) {}
-state.ing = recipe.ingredients.map((_, i) => !!state.ing[i]);
-state.step = recipe.steps.map((_, i) => !!state.step[i]);
-
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-
 const tick = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 
-function row(group, i, html) {
-  const li = document.createElement("li");
-  li.innerHTML = '<label><input type="checkbox"><span class="box">' + tick + '</span><span class="txt">' + html + '</span></label>';
-  const input = li.querySelector("input");
-  input.checked = state[group][i];
-  input.addEventListener("change", () => { state[group][i] = input.checked; save(); update(); });
-  return li;
+const cats = [
+  {id:"date-night", name:"Date Night", icon:ic.heart},
+  {id:"college-dorm", name:"College Dorm Eats", icon:ic.book},
+  {id:"late-night", name:"Late Night Cravings", icon:ic.moon},
+  {id:"breakfast", name:"Breakfast", icon:ic.sun}
+];
+
+const recipes = [
+  {id:"pancakes", name:"Fluffy Pancakes", time:"25 min", cats:["breakfast","college-dorm"],
+   ing:[["1½ cups","all-purpose flour"],["3½ tsp","baking powder"],["1 tbsp","sugar"],["¼ tsp","salt"],["1¼ cups","milk"],["1","egg"],["3 tbsp","melted butter"],["","Maple syrup, to serve"]],
+   steps:["Whisk the flour, baking powder, sugar and salt together in a large bowl.","In a separate bowl, mix the milk, egg and melted butter.","Pour the wet mixture into the dry one and stir until just combined. A few lumps are fine.","Heat a lightly greased pan over medium heat. Pour in about ¼ cup of batter for each pancake.","Cook for 2 to 3 minutes, until bubbles form on top. Flip and cook another 1 to 2 minutes until golden.","Stack, add butter and maple syrup, and serve warm."]},
+  {id:"macarons", name:"French Macarons", time:"2 hr", cats:["date-night"],
+   ing:[["100 g","almond flour"],["100 g","powdered sugar"],["2","egg whites, at room temperature (about 70 g)"],["50 g","granulated sugar"],["¼ tsp","cream of tartar"],["","Gel food coloring (optional)"],["½ cup","soft butter, for the filling"],["1 cup","powdered sugar, for the filling"],["1 tsp","vanilla extract"]],
+   steps:["Sift the almond flour and 100 g powdered sugar together twice. Discard any large bits.","Beat the egg whites and cream of tartar until foamy. Add the granulated sugar a little at a time and keep beating until stiff, glossy peaks form.","Add food coloring if using. Fold in the dry mixture in two parts until the batter flows off the spatula like thick lava.","Pipe 1½-inch circles onto parchment paper, leaving space between them.","Tap the tray firmly on the counter to release air bubbles. Let the shells rest 30 to 60 minutes, until the tops are dry to the touch.","Preheat the oven to 300°F (150°C). Bake for 18 to 20 minutes, then cool completely before peeling off.","Beat the butter, 1 cup powdered sugar and vanilla until fluffy. Sandwich a spoonful between two shells.","For the best texture, chill the filled macarons overnight, then let them sit out for 15 minutes before serving."]},
+  {id:"steak-mashed", name:"Steak and Mashed Potatoes", time:"50 min", cats:["date-night"],
+   ing:[["2","steaks, about 1 inch thick (ribeye or sirloin)"],["","Salt and black pepper"],["2 tbsp","cooking oil"],["2 tbsp","butter, for the steak"],["3","garlic cloves, smashed"],["2","thyme sprigs (optional)"],["4","medium Yukon Gold potatoes (about 1½ lb)"],["½ cup","warm milk"],["3 tbsp","butter, for the potatoes"]],
+   steps:["Take the steaks out of the fridge 30 minutes before cooking. Pat them dry and season well with salt and pepper.","Peel and cut the potatoes into chunks. Cover with cold salted water, bring to a boil, and cook 15 to 20 minutes until very tender.","Heat the oil in a heavy pan over high heat until it just starts to smoke.","Sear the steaks 3 to 4 minutes per side for medium-rare (130 to 135°F inside).","Add the butter, garlic and thyme. Tilt the pan and spoon the melted butter over the steaks for 1 minute.","Move the steaks to a plate and rest them 5 to 10 minutes.","Drain the potatoes and mash them with the butter, warm milk and a good pinch of salt until smooth.","Slice the steak against the grain and serve with the potatoes."]},
+  {id:"mac-cheese", name:"Mac and Cheese", time:"25 min", cats:["college-dorm","late-night"],
+   ing:[["2 cups","elbow macaroni"],["2 tbsp","butter"],["2 tbsp","flour"],["2 cups","milk"],["2 cups","shredded cheddar cheese"],["½ tsp","salt"],["","Pinch of black pepper"]],
+   steps:["Boil the macaroni in salted water until tender, then drain and set aside.","In the same pot, melt the butter over medium heat. Whisk in the flour and cook for 1 minute.","Slowly pour in the milk while whisking. Simmer for 4 to 5 minutes, stirring, until the sauce thickens.","Take the pot off the heat. Stir in the cheese a handful at a time until melted.","Season with salt and pepper, add the macaroni, and stir until coated.","Serve right away while it’s creamy."]},
+  {id:"pizza", name:"Homemade Pizza", time:"1 hr 30 min", cats:["date-night","late-night"],
+   ing:[["2½ cups","all-purpose flour"],["1 tsp","instant yeast"],["1 tsp","sugar"],["1 tsp","salt"],["1 cup","warm water"],["1 tbsp","olive oil"],["½ cup","pizza sauce"],["1½ cups","shredded mozzarella"],["","Toppings of your choice"]],
+   steps:["Mix the flour, yeast, sugar and salt in a large bowl. Stir in the warm water and olive oil until a dough forms.","Knead for about 8 minutes until smooth. Cover and let it rise for 1 hour, until doubled in size.","Preheat the oven to 475°F (245°C) with a baking sheet or pizza stone inside.","Stretch or roll the dough into a round on a floured surface.","Spread the sauce, then add the cheese and your toppings.","Slide the pizza onto the hot sheet and bake 10 to 12 minutes, until the crust is golden and the cheese bubbles.","Let it cool for 2 minutes, then slice and serve."]}
+];
+
+const app = document.getElementById("app");
+let checks = {};
+try { checks = JSON.parse(localStorage.getItem("recipe-box-checks")) || {}; } catch (e) {}
+function save() { try { localStorage.setItem("recipe-box-checks", JSON.stringify(checks)); } catch (e) {} }
+function stateOf(r) { return checks[r.id] || (checks[r.id] = {ing:[], steps:[]}); }
+let lastCat = null;
+
+function renderHome() {
+  app.innerHTML = '<h1>Recipe Box</h1><p class="meta">What are you in the mood for?</p><div class="grid">' +
+    cats.map(c => {
+      const n = recipes.filter(r => r.cats.includes(c.id)).length;
+      return '<a class="cat" href="#cat-' + c.id + '">' + c.icon + '<b>' + c.name + '</b><span>' + n + (n === 1 ? ' recipe' : ' recipes') + '</span></a>';
+    }).join("") + '</div>';
 }
 
-function build() {
-  const il = document.getElementById("ing-list"), sl = document.getElementById("step-list");
-  il.innerHTML = ""; sl.innerHTML = "";
-  recipe.ingredients.forEach(([q, n], i) => il.appendChild(row("ing", i, (q ? '<span class="qty">' + q + '</span> ' : '') + n)));
-  recipe.steps.forEach((s, i) => sl.appendChild(row("step", i, s)));
+function renderCat(c) {
+  lastCat = c.id;
+  app.innerHTML = '<a class="back" href="#home">← All categories</a><h1>' + c.name + '</h1><p class="meta">Pick a dish</p>' +
+    recipes.filter(r => r.cats.includes(c.id)).map(r =>
+      '<a class="rcard" href="#' + r.id + '-ingredients"><div><b>' + r.name + '</b><span>' + r.time + ' · ' + r.ing.length + ' ingredients · ' + r.steps.length + ' steps</span></div><i>›</i></a>'
+    ).join("");
+}
+
+function renderRecipe(r, page) {
+  const kind = page === "ingredients" ? "ing" : "steps";
+  const items = page === "ingredients" ? r.ing : r.steps;
+  const s = stateOf(r);
+  const backId = lastCat && r.cats.includes(lastCat) ? lastCat : r.cats[0];
+  const lis = items.map((it, i) => {
+    const txt = page === "ingredients" ? (it[0] ? '<span class="qty">' + it[0] + '</span> ' : '') + it[1] : it;
+    return '<li><label><input type="checkbox" data-i="' + i + '"' + (s[kind][i] ? ' checked' : '') + '><span class="box">' + tick + '</span><span class="txt">' + txt + '</span></label></li>';
+  }).join("");
+  app.innerHTML =
+    '<a class="back" href="#cat-' + backId + '">← Back to list</a><h1>' + r.name + '</h1><p class="meta">' + r.time + '</p>' +
+    '<nav class="tabs"><a href="#' + r.id + '-ingredients"' + (page === "ingredients" ? ' aria-current="page"' : '') + '>Ingredients</a>' +
+    '<a href="#' + r.id + '-steps"' + (page === "steps" ? ' aria-current="page"' : '') + '>Steps</a></nav>' +
+    '<section><div class="head"><h2>' + (page === "ingredients" ? "Shopping list" : "Method") + '</h2><span class="count" id="cnt"></span></div>' +
+    '<div class="bar"><i id="bar"></i></div><ul>' + lis + '</ul></section>' +
+    (page === "ingredients"
+      ? '<a class="btn" href="#' + r.id + '-steps">Start cooking: Steps →</a>'
+      : '<a class="btn ghost" href="#' + r.id + '-ingredients">← Back to ingredients</a>') +
+    '<button class="btn ghost" id="clear" type="button">Clear checkmarks</button>';
+
+  function update() {
+    const done = items.filter((_, i) => s[kind][i]).length;
+    document.getElementById("cnt").textContent = done + " of " + items.length + (page === "ingredients" ? " bought" : " done");
+    document.getElementById("bar").style.width = (done / items.length * 100) + "%";
+  }
+  app.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
+    s[kind][+inp.dataset.i] = inp.checked; save(); update();
+  }));
+  document.getElementById("clear").addEventListener("click", () => {
+    s[kind] = []; save(); renderRecipe(r, page);
+  });
   update();
 }
 
-function update() {
-  const a = state.ing.filter(Boolean).length, b = state.step.filter(Boolean).length;
-  document.getElementById("ing-count").textContent = a + " of " + state.ing.length + " bought";
-  document.getElementById("step-count").textContent = b + " of " + state.step.length + " done";
-  document.getElementById("ing-bar").style.width = (a / state.ing.length * 100) + "%";
-  document.getElementById("step-bar").style.width = (b / state.step.length * 100) + "%";
+function render() {
+  const h = location.hash.slice(1) || "home";
+  let m;
+  if (h.startsWith("cat-") && cats.some(c => "cat-" + c.id === h)) renderCat(cats.find(c => "cat-" + c.id === h));
+  else if ((m = h.match(/^(.+)-(ingredients|steps)$/)) && recipes.some(r => r.id === m[1])) renderRecipe(recipes.find(r => r.id === m[1]), m[2]);
+  else renderHome();
+  window.scrollTo(0, 0);
 }
-
-document.getElementById("reset").addEventListener("click", () => {
-  state = { ing: recipe.ingredients.map(() => false), step: recipe.steps.map(() => false) };
-  save(); build();
-});
-
-build();
+window.addEventListener("hashchange", render);
+render();
 </script>
 </body>
 </html>
