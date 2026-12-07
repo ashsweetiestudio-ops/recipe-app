@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fluffy Pancakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6F1; --card:#FFFFFF; --ink:#1D2B24; --muted:#5E6F66; --line:#D5E0D7;
+  --accent:#2F7D5B; --accent-ink:#FFFFFF; --butter:#F4D35E; --done:#8A9A91;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141B17; --card:#1C2621; --ink:#EAF1EC; --muted:#9DB0A5; --line:#2D3B33;
+    --accent:#5DBB92; --accent-ink:#0F1A14; --butter:#F4D35E; --done:#6F8177; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141B17; --card:#1C2621; --ink:#EAF1EC; --muted:#9DB0A5; --line:#2D3B33;
+  --accent:#5DBB92; --accent-ink:#0F1A14; --butter:#F4D35E; --done:#6F8177; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 56px}
+.chips{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto}
+.chip{font:500 14px "DM Sans",sans-serif;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--muted)}
+.chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hero{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.hero svg{flex:none;width:96px;height:96px}
+h1{font:800 clamp(30px,8vw,44px)/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:15px;margin:0}
+h2{font:600 22px "Bricolage Grotesque",sans-serif;margin:0}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px 8px;margin-top:20px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+ul{list-style:none;margin:0;padding:0}
+li+li{border-top:1px solid var(--line)}
+label{display:flex;gap:14px;align-items:flex-start;padding:13px 2px;cursor:pointer;font-size:17px}
+input{position:absolute;opacity:0;width:0;height:0}
+.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--accent);display:grid;place-items:center;margin-top:1px;transition:background .15s}
+.box svg{width:16px;height:16px;stroke:var(--accent-ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+input:checked + .box{background:var(--accent)}
+input:checked + .box svg{opacity:1}
+input:focus-visible + .box{outline:3px solid var(--butter);outline-offset:2px}
+input:checked ~ .txt{color:var(--done);text-decoration:line-through;text-decoration-color:var(--butter);text-decoration-thickness:2px}
+.qty{font-weight:700}
+.reset{display:block;margin:22px auto 0;background:none;border:1.5px solid var(--line);color:var(--muted);font:500 14px "DM Sans",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer}
+.reset:hover{color:var(--ink);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.bar i,.box{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="chips" aria-label="Categories">
+    <span class="chip" aria-current="true">Breakfast</span>
+  </div>
+
+  <div class="hero">
+    <svg viewBox="0 0 96 96" aria-hidden="true">
+      <ellipse cx="48" cy="80" rx="38" ry="8" fill="var(--line)"/>
+      <path d="M14 66c0-6 15-10 34-10s34 4 34 10-15 10-34 10-34-4-34-10z" fill="#D9A25B"/>
+      <path d="M18 56c0-6 13-9 30-9s30 3 30 9-13 9-30 9-30-3-30-9z" fill="#E8B96F"/>
+      <path d="M22 46c0-5 11-8 26-8s26 3 26 8-11 8-26 8-26-3-26-8z" fill="#F0C987"/>
+      <rect x="38" y="24" width="20" height="13" rx="3" fill="var(--butter)"/>
+      <path d="M26 40c4 2 6 10 8 10s2-6 6-6 3 8 8 8 4-9 9-9 5 7 8 5" fill="none" stroke="#B5651D" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Fluffy Pancakes</h1>
+      <p class="meta">Serves 4 · 10 min prep · 15 min cook</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="ing-h">
+    <div class="head"><h2 id="ing-h">Ingredients</h2><span class="count" id="ing-count"></span></div>
+    <div class="bar"><i id="ing-bar"></i></div>
+    <ul id="ing-list"></ul>
+  </section>
+
+  <section aria-labelledby="step-h">
+    <div class="head"><h2 id="step-h">Steps</h2><span class="count" id="step-count"></span></div>
+    <div class="bar"><i id="step-bar"></i></div>
+    <ul id="step-list"></ul>
+  </section>
+
+  <button class="reset" id="reset" type="button">Clear all checkmarks</button>
+</main>
+
+<script>
+const recipe = {
+  id: "fluffy-pancakes",
+  ingredients: [
+    ["1½ cups", "all-purpose flour"],
+    ["3½ tsp", "baking powder"],
+    ["1 tbsp", "sugar"],
+    ["¼ tsp", "salt"],
+    ["1¼ cups", "milk"],
+    ["1", "egg"],
+    ["3 tbsp", "melted butter"],
+    ["", "Maple syrup, to serve"]
+  ],
+  steps: [
+    "Whisk the flour, baking powder, sugar and salt together in a large bowl.",
+    "In a separate bowl, mix the milk, egg and melted butter.",
+    "Pour the wet mixture into the dry one and stir until just combined. A few lumps are fine.",
+    "Heat a lightly greased pan over medium heat. Pour in about ¼ cup of batter for each pancake.",
+    "Cook for 2 to 3 minutes, until bubbles form on top. Flip and cook another 1 to 2 minutes until golden.",
+    "Stack, add butter and maple syrup, and serve warm."
+  ]
+};
+
+const KEY = "recipe-checks:" + recipe.id;
+let state = { ing: [], step: [] };
+try {
+  const saved = localStorage.getItem(KEY);
+  if (saved) state = JSON.parse(saved);
+} catch (e) {}
+state.ing = recipe.ingredients.map((_, i) => !!state.ing[i]);
+state.step = recipe.steps.map((_, i) => !!state.step[i]);
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+const tick = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+
+function row(group, i, html) {
+  const li = document.createElement("li");
+  li.innerHTML = '<label><input type="checkbox"><span class="box">' + tick + '</span><span class="txt">' + html + '</span></label>';
+  const input = li.querySelector("input");
+  input.checked = state[group][i];
+  input.addEventListener("change", () => { state[group][i] = input.checked; save(); update(); });
+  return li;
+}
+
+function build() {
+  const il = document.getElementById("ing-list"), sl = document.getElementById("step-list");
+  il.innerHTML = ""; sl.innerHTML = "";
+  recipe.ingredients.forEach(([q, n], i) => il.appendChild(row("ing", i, (q ? '<span class="qty">' + q + '</span> ' : '') + n)));
+  recipe.steps.forEach((s, i) => sl.appendChild(row("step", i, s)));
+  update();
+}
+
+function update() {
+  const a = state.ing.filter(Boolean).length, b = state.step.filter(Boolean).length;
+  document.getElementById("ing-count").textContent = a + " of " + state.ing.length + " bought";
+  document.getElementById("step-count").textContent = b + " of " + state.step.length + " done";
+  document.getElementById("ing-bar").style.width = (a / state.ing.length * 100) + "%";
+  document.getElementById("step-bar").style.width = (b / state.step.length * 100) + "%";
+}
+
+document.getElementById("reset").addEventListener("click", () => {
+  state = { ing: recipe.ingredients.map(() => false), step: recipe.steps.map(() => false) };
+  save(); build();
+});
+
+build();
+</script>
+</body>
+</html>
